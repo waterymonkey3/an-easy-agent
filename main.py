@@ -1,5 +1,5 @@
 from modules.agent import create_easy_agent
-from modules.action import invoke_agent,ask_agent
+from modules.action import invoke_agent, ask_agent, watch_dog
 
 
 
@@ -7,13 +7,18 @@ from modules.action import invoke_agent,ask_agent
 
 if __name__ == "__main__":
     agent = create_easy_agent()
-    questions = [
-        "你是谁？",
-        "现在几点？",
-        "今天什么天气？"
-    ]
-    print(questions)
-    for q in questions:
-        print(f"\n用户：{q}")
-        response = ask_agent(agent, q)
-        print(f"助手：{response}")
+    while 1:
+        print(f"\n用户：")
+        q = input()
+
+        if q == "exit":
+            break
+        else:
+            response0 = watch_dog(q)
+            print(response0)
+            if response0 == "0":
+                print(f"助手：无法回答该问题")
+            else:
+                response = ask_agent(agent, q)
+                print(f"助手：{response}")
+
